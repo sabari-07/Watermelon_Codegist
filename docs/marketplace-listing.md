@@ -30,7 +30,7 @@ Watermelon checks each goal's status update against the Jira work behind it. It 
 - **Title** (max 50): Every warning links to the Jira issues behind it
 - **Summary** (max 220): Six fixed rules read the Jira change history: progress against time, stalled work, scope growth, blockers, reopened work and slipped dates. Each warning shows its points and the issues that triggered it.
 - **Image** (580 × 330): `docs/assets/listing/highlight-2.png`
-- **Alt text:** Goal detail showing four warning signals (slipped dates, scope growth, blockers, reopened work), each with linked Jira issue keys.
+- **Alt text:** Goal detail showing warning signals (slipped dates, scope growth, blockers), each with its points and linked Jira issue keys.
 
 ### Highlight 3
 - **Title** (max 50): Know how early the work warned you
