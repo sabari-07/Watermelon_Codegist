@@ -6,7 +6,7 @@ Tagline (literal, for Marketplace search): *"Check Atlassian Goals and Projects 
 | | |
 |---|---|
 | Category | Apps for Business Teams (leaders, PMOs, program and project owners). Judges may move it to Software Teams; it works there too |
-| Bonus prizes entered | Rovo agents, Atlassian MCP, Teamwork Graph, Marketplace. **Rules: a submission can win only one Bonus Prize.** Primary bet: **Teamwork Graph** (strongest and least crowded — Forge can only read Goals through the graph, and the app uses 7 queries including persisted Cypher). Enter all four but invest the most in the TWG write-up. |
+| Bonus prizes entered | Rovo agents, Atlassian MCP, Teamwork Graph, Marketplace. **Rules: a submission can win only one Bonus Prize.** Primary bet: **Teamwork Graph** (Forge can only read Goals through the graph; the app uses 4 curated queries, chaining user → goals → updates and work item → goals). Enter all four but invest the most in the TWG write-up. |
 | Deadline | Tue 22 Dec 2026, 12:00 PT (Wed 23 Dec, 01:30 IST). **Our internal deadline is Mon 21 Dec, 20:00 IST** |
 | Judging starts | 5 Jan 2027. The `app.rovo` manifest metadata becomes mandatory the same day, so we ship with it from day one |
 
@@ -207,12 +207,11 @@ A missing graph scope returns **empty results with no error** ([scopes](https://
 | `atlassianUserGoalsAndProjects(userId, roles)` | Curated | Portfolio list for the current user (owner, contributor, watcher) |
 | `atlassianGoalUpdates(goalId)` | Curated | Claimed status and update history (S9) |
 | `jiraWorkItemGoals(id)` | Curated | Work item → goal (link discovery and checks) |
-| `wm_goalWorkItems($goalAri)` | Persisted Cypher | Goal → linked Jira work items (relationship name confirmed on day 1) |
-| `wm_goalProjects($goalAri)` | Persisted Cypher | Goal ← projects that contribute (`atlassian_project_contributes_to_atlassian_goal`) |
-| `wm_projectLatestUpdate($projectAri)` | Persisted Cypher | Latest project update state (S10) |
-| `atlassianUserInTeams`, `atlassianTeamMembers` | Curated | Routing a follow-up to the owning team |
+| `atlassianGoalByAri(id)` | Curated | Goal by ARI (direct goal lookups from Rovo, MCP and URLs) |
 
-Limits: curated queries return at most 25 results per page, so we paginate with `after`. Persisted queries take about a minute to become available after registration; register them once during setup, not per request.
+Built as `watermelon_*` operations (the gateway requires `company_operation` names). Raw `cypherQuery` is unavailable to new apps and persisted Cypher needs TWG Labs registration, so goal → work links come from JQL on Jira's Goals field (`cf[...] is not EMPTY`), `jiraWorkItemGoals` on recent epics, and the in-app link table as a fallback. The persisted Cypher and team queries in the original plan were dropped (scopes `read:graph:project-update` and `read:graph:team` removed).
+
+Limits: curated queries return at most 25 results per page, so we paginate with `after`.
 
 ### 4.5 Data flow
 
@@ -376,7 +375,7 @@ Record on our own site, which by then has 3 weeks of real goal history (see sche
 Inspiration · What it does · How we built it (modules, graph queries, rules engine) · Challenges (graph calls only as user, silent empty results when a scope is missing, Goals field not writable through REST) · What we learned · What's next (RFC-153 goal page panels and write-back) · **Bonus write-ups** (see strategy below) · Testing instructions (JUDGES.md).
 
 **Bonus write-up strategy (rules allow only one Bonus Prize win):**
-- **Teamwork Graph (primary — invest most here):** Name every query (`atlassianUserGoalsAndProjects`, `atlassianGoalUpdates`, `jiraWorkItemGoals`, `wm_goalWorkItems`, `wm_goalProjects`, `wm_projectLatestUpdate`, `atlassianUserInTeams`). Explain why the graph is essential, not optional: Forge cannot read Goals any other way (ECO-1420, no `readtownsquare` scope). Show the multi-hop traversal (goal → updates → linked work → contributing projects). Mention persisted Cypher queries and pagination.
+- **Teamwork Graph (primary — invest most here):** Name every query (`atlassianUserGoalsAndProjects`, `atlassianGoalUpdates`, `atlassianGoalByAri`, `jiraWorkItemGoals`). Explain why the graph is essential, not optional: Forge cannot read Goals any other way (ECO-1420, no `readtownsquare` scope). Show the multi-hop traversal (user → goals → updates; work item → goals) and pagination. Explain honestly why persisted Cypher was not used (TWG Labs registration) and that the graph link lag was measured at ≤101 s (`docs/graph-lag.md`).
 - **Rovo agents (secondary):** Name `rovo:agent`, `rovo:skill`, `rovo:action` modules. Highlight the reusable skill that *any* Rovo Studio agent on the site can invoke — that is the differentiator for this bonus.
 - **Atlassian MCP (tertiary):** Name `rovo:mcp`. Mention the open-source `public-skill/watermelon-weekly-review/SKILL.md` (MIT) that works from Claude Code, Cursor, or Copilot.
 - **Marketplace (quaternary):** Provide the review ticket link; one sentence is enough.
@@ -509,7 +508,7 @@ Two independent judge reviews have been run against this plan. Scores below refl
 
 | Criterion | v1 (original) | v2 (gap fixes) | Target if fully executed | What drives the target |
 |---|---|---|---|---|
-| Technological implementation | 7 | 8 | 9 | Replay proves the `asOf` engine on real history, not just demo fixtures; persisted Cypher queries show platform depth |
+| Technological implementation | 7 | 8 | 9 | Replay proves the `asOf` engine on real history, not just demo fixtures; four chained curated graph queries plus measured graph lag show platform depth |
 | Design | 7 | 8 | 8 | Graph-lag retry + Jira-only mode make failure states look intentional; paste-goal-URL removes the main friction point |
 | Potential impact | 6 | 7 | 8 | At least 1 real user quote ("it flagged N of our M goals") — without it, stays at 7 |
 | Innovation | 6 | 7–8 | 8–9 | "Contradicted at posting" vs. "drift" + replay + the Rovo-vs-Watermelon line spoken in the first 20 s of the video |
@@ -517,7 +516,7 @@ Two independent judge reviews have been run against this plan. Scores below refl
 
 **Placement estimate.** v1 was top 10–15% of Business Teams. v2 with full execution is a **1st place contender**, contingent on three things: (1) check 0.7 passes or Jira-only mode is seamless, (2) replay ships by 13 Dec, (3) at least one real user quote in the video or write-up.
 
-**Best bonus chance.** Teamwork Graph — primary bet. Rules allow only one Bonus Prize win per submission. The app uses 7 graph queries including persisted Cypher, and Goals are unreadable in Forge any other way. This is the strongest and least crowded claim.
+**Best bonus chance.** Teamwork Graph — primary bet. Rules allow only one Bonus Prize win per submission. The app chains 4 curated graph queries, and Goals are unreadable in Forge any other way. Rovo is likely the most crowded bonus; Teamwork Graph stays the primary bet, but its write-up must be specific.
 
 **Remaining risks a judge could still hit**
 1. Graph lag on a fresh judge site makes "Waiting for Teamwork Graph" look broken, not intentional. Measure check 0.7 today; tune the retry UI before 10 Dec.
