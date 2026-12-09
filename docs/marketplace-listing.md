@@ -1,66 +1,104 @@
 # Marketplace listing — paste-ready text
 
-Copy each field into the listing form. If a field is shorter than the text, keep the first sentence.
+Every field below is within Atlassian's limits (checked by script). Copy each one into the matching field.
 
-## Basics
+## 1. App details
 
-- **App name:** Watermelon
-- **Tagline (summary):** Checks every Atlassian Goals status update against the Jira work behind it.
-- **Category:** Project management (secondary: Reporting)
-- **Pricing:** Free
-- **Hosting:** Cloud (Forge, Runs on Atlassian)
-- **Compatible with:** Jira Cloud (uses Atlassian Goals through Teamwork Graph)
+**App name** (max 60)
+Watermelon: Goal Status Audit
 
-## Description
+**Tagline** (max 130)
+Catch Atlassian Goals that say "On track" while the Jira work says otherwise, with evidence linked to every warning.
 
-A goal update is a claim. Teams post "On track" while scope grows, epics slip and work gets blocked: green outside, red inside. Leaders find out at quarter end.
+**Summary** (max 250)
+Watermelon checks each goal's status update against the Jira work behind it. It flags watermelons (green outside, red inside), unbacked claims and stale updates, and shows the Jira issues behind every warning.
 
-Watermelon checks each goal's latest status update against the Jira work linked to it. It rebuilds the work's state from the Jira change history and scores six fixed signals: progress against time, stalled work, scope growth, blockers, reopened work and slipped dates. Every goal gets a verdict:
+**Category:** Project management · secondary: Reporting
+**Keywords:** goals, OKR, status report, project health, portfolio, risk, Rovo, Teamwork Graph
+**Pricing:** Free
+**Hosting:** Cloud · Runs on Atlassian
 
-- **Watermelon:** the work is worse than the claim. Watermelon also says whether the claim was already contradicted when it was posted, or the work drifted afterwards.
-- **Unbacked claim:** a status is claimed, but no Jira work is linked to support it.
-- **Stale claim:** the latest update is more than 35 days old.
-- **Backed:** the work supports the claim.
+## 2. Highlights (exactly 3)
 
-What you get:
+### Highlight 1
+- **Title** (max 50): See which goal updates the work backs
+- **Summary** (max 220): Every goal you own or follow, its claimed status next to the evidence from Jira, and a verdict: watermelon, unbacked claim, stale claim or backed. Sort, filter and search across the portfolio.
+- **Image** (580 × 330): `docs/assets/listing/highlight-1.png`
+- **Alt text:** Watermelon goal audit page showing a goal claimed On track with Off track evidence, marked Severe watermelon.
 
-- **Goal status audit:** every goal you own or follow, claim next to evidence, sortable and filterable.
-- **Evidence you can check:** each warning lists the Jira issues behind it, one click away.
-- **Owner pre-check:** before posting an update, see whether the work supports the status you plan to post, with suggested wording.
-- **Early-warning replay:** the evidence rebuilt day by day, showing how many days the work warned before the status changed.
-- **Rovo agent and skill:** ask "Which goals are watermelons this week?" or "Brief me for Monday's portfolio review" in Rovo Chat.
-- **MCP tools:** the same checks from Claude or any MCP-compatible client.
+### Highlight 2
+- **Title** (max 50): Every warning links to the Jira issues behind it
+- **Summary** (max 220): Six fixed rules read the Jira change history: progress against time, stalled work, scope growth, blockers, reopened work and slipped dates. Each warning shows its points and the issues that triggered it.
+- **Image** (580 × 330): `docs/assets/listing/highlight-2.png`
+- **Alt text:** Goal detail showing four warning signals (slipped dates, scope growth, blockers, reopened work), each with linked Jira issue keys.
 
-Evidence comes from fixed rules, not an AI model, so results are repeatable and explainable. Everything runs on Atlassian: no data leaves your site.
+### Highlight 3
+- **Title** (max 50): Know how early the work warned you
+- **Summary** (max 220): The early-warning replay rebuilds the evidence day by day and shows how many days the work said At risk or Off track before a status update admitted it.
+- **Image** (580 × 330): `docs/assets/listing/highlight-3.png`
+- **Alt text:** Early-warning replay chart: the claim stays On track while the evidence turns At risk, then Off track, six days earlier.
 
-## Highlights (3)
+## 3. Screenshots (1840 × 900, each with a caption)
 
-1. **Claim vs. evidence, for every goal.** See which goals say On track while the Jira work says At risk or Off track, and which claims have nothing backing them. *(Screenshot: Goal audit page.)*
-2. **Every warning has a source.** Scope growth, blockers, reopened work and slipped dates, each linked to the Jira issues behind it. *(Screenshot: goal detail, Evidence tab.)*
-3. **Ask Rovo before the review.** The Watermelon agent lists watermelons, explains a goal and suggests questions to ask, without blaming anyone. *(Screenshot: Rovo Chat answer.)*
-
-## Privacy & Security tab
-
-- **Does the app store or send data outside Atlassian?** No. Runs on Atlassian (Forge). No egress is declared in the manifest.
-- **Data stored:** computed evidence per goal, goal ↔ issue links added in the app, demo issue keys, admin settings. Forge SQL, scoped to the installation, deleted on uninstall. Details: PRIVACY.md.
-- **Personal data:** Atlassian account IDs only (goal owners, update authors, the user who added a link). No names or emails are stored.
-- **Logging:** Forge logs can contain goal names, issue keys and account IDs; never issue content or credentials.
-- **Content security:** `unsafe-inline` styles only, required by Atlaskit (Atlassian Design System) components.
-- **Scopes and reasons:** paste the table from `docs/scopes.md`.
-- **Remote hosts:** none.
-
-## Links (need public URLs)
-
-- **Privacy policy:** public URL of `PRIVACY.md`
-- **Documentation:** public URL of `JUDGES.md` (or `SUPPORT.md`)
-- **Support:** public URL of `SUPPORT.md`, plus a support email you will answer
-
-## Images
-
-| Image | Spec | What to capture |
+| File | Caption (max 220) | Alt text |
 |---|---|---|
-| Logo | 144 × 144 PNG | `docs/assets/logo.png` |
-| Screenshot 1 | 1280 × 800 or larger | Goal audit page with "Increase sales conversion rate" as Severe watermelon and the count cards |
-| Screenshot 2 | same | Goal detail, Evidence tab (signals with issue keys) |
-| Screenshot 3 | same | Early-warning replay tab |
-| Screenshot 4 | same | Rovo Chat: Watermelon agent's answer |
+| `docs/assets/listing/screenshot-1-audit.png` | Goal status audit: claim vs. evidence for every goal, with counts of watermelons, unbacked claims, stale claims and backed goals. | Watermelon goal audit page with four count cards and a goal table. |
+| `docs/assets/listing/screenshot-2-evidence.png` | Goal detail: the claim, the evidence and the verdict side by side, with each warning signal and the Jira issues behind it. | Goal detail page for "Increase sales conversion rate" showing a Severe watermelon verdict and score 8. |
+| `docs/assets/listing/screenshot-3-replay.png` | Early-warning replay: the evidence rebuilt day by day from Jira history, showing how long the status trailed the work. | Replay chart with a shaded gap where the evidence was worse than the claim. |
+| `docs/assets/listing/screenshot-4-precheck.png` | Owner pre-check: before posting an update, see whether the Jira work supports the status you plan to post. | Owner pre-check with On track, At risk and Off track choices and a Check it button. |
+| `docs/assets/listing/screenshot-5-demo.png` | A guided 5-minute demo loads realistic Jira work, so you can see a watermelon caught on your own site. | Five-step demo setup with project and goal dropdowns. |
+| *(your capture)* Rovo Chat | Ask the Watermelon agent in Rovo Chat which goals are watermelons this week. Answers cite the goal and the Jira issues used. | Rovo Chat answer from the Watermelon agent listing a severe watermelon goal. |
+
+**Logo** (144 × 144): `docs/assets/logo.png` · **Alt text:** Watermelon logo, a slanted watermelon slice.
+
+## 4. More details (long description)
+
+**A goal update is a claim. Watermelon checks it.**
+
+Teams post "On track" while scope grows, epics slip and work gets blocked. Leaders find out at quarter end, when the only option left is to move the date.
+
+**What you get**
+- **Spot watermelons early.** Goals whose status is better than the Jira work supports are flagged, with whether the claim was already contradicted when posted or the work drifted afterwards.
+- **Find claims with nothing behind them.** Goals that report a status with no linked Jira work are listed as unbacked; updates older than 35 days are marked stale.
+- **Check before you post.** Owners see whether the work supports the status they plan to post, with suggested wording.
+- **Walk into reviews with questions, not guesses.** The Rovo agent and skill brief you on the portfolio and suggest what to ask, without blaming anyone.
+- **Use it from any AI client.** The same checks are available as MCP tools for Claude and other clients.
+
+**Explainable by design**
+Evidence comes from six fixed rules over the Jira change history, not from an AI model, so the same data always gives the same result. Every warning shows its points and links to its sources. Admins can tune the thresholds.
+
+**How it works**
+Watermelon reads goals and status updates from Teamwork Graph, finds the epics linked to each goal through Jira's Goals field, and checks them and every issue under them.
+
+**Getting started**
+Open Watermelon from the Jira Apps menu. Goals with linked work are checked automatically; the guided demo shows a full example in five minutes.
+
+## 5. Links
+
+| Field | Value |
+|---|---|
+| Documentation | https://github.com/sabari-07/Watermelon_Codegist/blob/main/docs/JUDGES.md |
+| Privacy policy | https://github.com/sabari-07/Watermelon_Codegist/blob/main/docs/PRIVACY.md |
+| End user terms | https://github.com/sabari-07/Watermelon_Codegist/blob/main/docs/TERMS.md |
+| Support URL | https://github.com/sabari-07/Watermelon_Codegist/blob/main/docs/SUPPORT.md |
+| Issue tracker | https://github.com/sabari-07/Watermelon_Codegist/issues |
+| Support email | your email |
+| Support response time | Initial response within 2 business days |
+
+## 6. Privacy & Security tab
+
+| Question | Answer |
+|---|---|
+| Where is data stored? | In Forge hosted storage (Forge SQL) inside the customer's Atlassian installation. Nothing is stored outside Atlassian. |
+| Does the app send data outside Atlassian? | No. No egress is declared in the manifest; all API access goes through @forge/api. |
+| What data is stored? | Computed evidence per goal (statuses, scores, signal reasons, issue keys), goal ↔ issue links added in the app, demo issue keys, admin settings. |
+| Personal data | Atlassian account IDs only (goal owners, update authors, the user who added a link). No names, emails or content. |
+| Retention / deletion | Kept until uninstall; uninstalling deletes all app data. Demo data is removed with "Reset demo". |
+| Data residency | Inherited from Forge hosted storage. |
+| Encryption | Handled by the Forge platform (encrypted in transit and at rest). |
+| Logging | Forge logs may contain goal names, issue keys and account IDs; never issue content or credentials. |
+| Access model | Runs as the signed-in user; only shows goals and issues that user can already see. Settings can only be changed by Jira admins. |
+| Content security | Only `unsafe-inline` styles, required by Atlaskit (Atlassian Design System) components. |
+| Scopes | Paste the table from `docs/scopes.md`. |
+| Third-party services / sub-processors | None. |
+| Compliance certifications | None (individual developer); relies on Atlassian platform controls. |
