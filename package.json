@@ -1,0 +1,43 @@
+{
+  "name": "watermelon",
+  "version": "1.0.0",
+  "description": "Rovo Draft helps you write a goal update. Watermelon checks whether the update is true.",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "build": "npm run build:frontend && npx forge deploy --no-verify",
+    "build:frontend": "cd frontend && npm install && npm run build",
+    "deploy": "npm run build:frontend && npx forge deploy --no-verify",
+    "deploy:prod": "npm run build:frontend && npx forge deploy --environment production",
+    "tunnel": "forge tunnel",
+    "lint": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "check:graph-lag": "node scripts/checkGraphLag.mjs",
+    "forge:login": "forge login"
+  },
+  "dependencies": {
+    "@forge/api": "^8.5.1",
+    "@forge/bridge": "^7.4.0",
+    "@forge/events": "^3.0.11",
+    "@forge/react": "^12.6.0",
+    "@forge/resolver": "^2.0.2",
+    "@forge/sql": "^4.0.11",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0"
+  },
+  "devDependencies": {
+    "@forge/cli": "^16.0.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^18.0.0",
+    "@types/react-dom": "^18.0.0",
+    "@vitest/coverage-v8": "^2.0.0",
+    "dotenv": "^16.0.0",
+    "typescript": "^5.5.0",
+    "vitest": "^2.0.0"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

@@ -1,0 +1,21 @@
+node_modules/
+dist/
+.forge/
+coverage/
+
+# Never commit real credentials
+config/.env
+
+# Forge deployment artifacts
+*.forge-tunnels.json
+
+frontend/preview-dist/
+
+# Local only
+.env
+*.env
+!config/.env.example
+manifest.yml.bak
+*.log
+# Stale copy of src/backend (never deployed)
+/backend/

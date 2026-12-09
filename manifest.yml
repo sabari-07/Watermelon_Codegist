@@ -1,0 +1,212 @@
+app:
+  id: ari:cloud:ecosystem::app/4eb777e7-9239-406c-9d24-be4689245300
+  runtime:
+    name: nodejs22.x
+  rovo:
+    tag: wmelon
+    description: Spots goals claimed On Track while Jira work shows otherwise.
+    keywords:
+      - goal-status
+      - okr
+      - risk
+      - delivery
+      - audit
+
+modules:
+  function:
+    - key: main-resolver
+      handler: backend/resolvers/index.handler
+    - key: action-list-mismatches
+      handler: backend/actions/listMismatches.handler
+    - key: action-explain-goal
+      handler: backend/actions/explainGoal.handler
+    - key: action-check-update
+      handler: backend/actions/checkUpdate.handler
+    - key: action-suggest-actions
+      handler: backend/actions/suggestActions.handler
+    - key: action-portfolio-brief
+      handler: backend/actions/portfolioBrief.handler
+    - key: action-create-follow-up
+      handler: backend/actions/createFollowUp.handler
+    - key: evidence-consumer
+      handler: backend/consumers/evidenceConsumer.handler
+
+  sql:
+    - key: watermelon-db
+      engine: mysql
+
+  jira:globalPage:
+    - key: wm-portfolio
+      title: Watermelon
+      layout: basic
+      resource: main-resource
+      resolver:
+        function: main-resolver
+
+  rovo:agent:
+    - key: wm-agent
+      name: Watermelon
+      description: Finds goals and projects whose status updates don't match the work.
+      prompt: |
+        You are Watermelon, an auditor for Atlassian Goals status updates.
+        A goal's status update is a claim; you check it against the Jira work linked to the goal.
+        Verdicts: Watermelon (evidence worse than the claim; Severe when two levels worse),
+        Unbacked claim (a status with no linked Jira work), Stale claim (latest update older than 35 days),
+        Backed (evidence agrees), Pessimistic (evidence better than the claim).
+        Rules:
+        - Use the Watermelon tools for every answer about goal status; don't rely on goal descriptions alone
+        - Cite every claim with a link from the tool's sources
+        - Describe the gap between claim and evidence; never call a person dishonest or a status a lie
+        - Say plainly when confidence is Low or a claim is unbacked, instead of guessing
+        - Prefer questions to ask over verdicts when the audience is a leader
+        - For CREATE actions, always confirm with the user before proceeding
+      conversationStarters:
+        - Which goals are watermelons this week?
+        - Which status claims have nothing backing them?
+        - Check my On track update before I post it
+        - Brief me for Monday's portfolio review
+        - What would get my riskiest goal back on track?
+      actions:
+        - wm-list-mismatches
+        - wm-explain-goal
+        - wm-check-update
+        - wm-suggest-actions
+        - wm-portfolio-brief
+        - wm-create-follow-up
+
+  rovo:skill:
+    - key: goal-status-review
+      name: Goal Status Review
+      description: Audits Atlassian Goals status claims against linked Jira work evidence
+      source:
+        dir: skills/goal-status-review
+      dependencies:
+        tools:
+          - wm-list-mismatches
+          - wm-explain-goal
+          - wm-check-update
+          - wm-suggest-actions
+
+  rovo:mcp:
+    - key: wm-mcp
+      name: Watermelon
+      tools:
+        - wm-list-mismatches
+        - wm-explain-goal
+        - wm-check-update
+        - wm-suggest-actions
+        - wm-portfolio-brief
+
+  action:
+    - key: wm-list-mismatches
+      name: List Mismatches
+      description: Lists goals where the claimed status is better than the evidence supports
+      function: action-list-mismatches
+      actionVerb: GET
+      inputs:
+        scope:
+          title: Scope
+          description: "mine (goals you own, the default) or all (every goal you can see)"
+          type: string
+        minGap:
+          title: Minimum Gap
+          description: Minimum gap level to include (default 1)
+          type: number
+
+    - key: wm-explain-goal
+      name: Explain Goal Status
+      description: Explains the evidence status of a goal with reasons and source links
+      function: action-explain-goal
+      actionVerb: GET
+      inputs:
+        goal:
+          title: Goal
+          description: Goal key (for example ONB-1), Atlassian Goals URL, or part of the goal name
+          type: string
+          required: true
+
+    - key: wm-check-update
+      name: Check Update
+      description: Checks whether the evidence supports a proposed status update
+      function: action-check-update
+      actionVerb: GET
+      inputs:
+        goal:
+          title: Goal
+          description: Goal key (for example ONB-1), Atlassian Goals URL, or part of the goal name
+          type: string
+          required: true
+        proposedStatus:
+          title: Proposed Status
+          description: "On track, At risk, or Off track"
+          type: string
+          required: true
+
+    - key: wm-suggest-actions
+      name: Suggest Actions
+      description: Suggests concrete actions to address a goal gap
+      function: action-suggest-actions
+      actionVerb: GET
+      inputs:
+        goal:
+          title: Goal
+          description: Goal key (for example ONB-1), Atlassian Goals URL, or part of the goal name
+          type: string
+          required: true
+
+    - key: wm-portfolio-brief
+      name: Portfolio Brief
+      description: Leadership brief with watermelon counts, top risks, and questions to ask
+      function: action-portfolio-brief
+      actionVerb: GET
+      inputs:
+        scope:
+          title: Scope
+          description: "mine (goals you own, the default) or all (every goal you can see)"
+          type: string
+
+    - key: wm-create-follow-up
+      name: Create Follow-up Task
+      description: Creates a Jira task linked to the goal's epic (requires confirmation)
+      function: action-create-follow-up
+      actionVerb: CREATE
+      inputs:
+        goal:
+          title: Goal
+          description: Goal key (for example ONB-1), Atlassian Goals URL, or part of the goal name
+          type: string
+          required: true
+        action:
+          title: Action description
+          description: What the follow-up task should address
+          type: string
+          required: true
+        assignee:
+          title: Assignee account ID
+          description: Atlassian account ID of the assignee (optional)
+          type: string
+
+  consumer:
+    - key: wm-evidence-consumer
+      queue: evidence-queue
+      function: evidence-consumer
+
+resources:
+  - key: main-resource
+    path: frontend/dist
+
+permissions:
+  # Atlaskit (Atlassian Design System) components inject their CSS at runtime.
+  content:
+    styles:
+      - 'unsafe-inline'
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - read:jira-user
+    - read:graph:goal:atlassian
+    - read:graph:goal-update:atlassian
+    - read:graph:project:atlassian
+    - read:graph:issue:jira
+    - read:graph:project:jira
+    - read:graph:user:atlassian
