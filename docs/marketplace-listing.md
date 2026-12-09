@@ -8,7 +8,7 @@ Every field below is within Atlassian's limits (checked by script). Copy each on
 Watermelon: Goal Status Audit
 
 **Tagline** (max 130)
-Catch Atlassian Goals that say "On track" while the Jira work says otherwise, with evidence linked to every warning.
+Catch Atlassian Goals that say "On track" while the Jira work says otherwise, with evidence linked to every warning
 
 **Summary** (max 250)
 Watermelon checks each goal's status update against the Jira work behind it. It flags watermelons (green outside, red inside), unbacked claims and stale updates, and shows the Jira issues behind every warning.
@@ -23,20 +23,20 @@ Watermelon checks each goal's status update against the Jira work behind it. It 
 ### Highlight 1
 - **Title** (max 50): See which goal updates the work backs
 - **Summary** (max 220): Every goal you own or follow, its claimed status next to the evidence from Jira, and a verdict: watermelon, unbacked claim, stale claim or backed. Sort, filter and search across the portfolio.
-- **Image** (580 × 330): `docs/assets/listing/highlight-1.png`
-- **Alt text:** Watermelon goal audit page showing a goal claimed On track with Off track evidence, marked Severe watermelon.
+- **Image** (1840 × 900, min 920 × 450): `docs/assets/listing/highlight-1.png`
+- **Image caption** (max 220): Goal status audit: each goal's claimed status next to the Jira evidence, with counts of watermelons, unbacked claims, stale claims and backed goals
 
 ### Highlight 2
 - **Title** (max 50): Every warning links to the Jira issues behind it
 - **Summary** (max 220): Six fixed rules read the Jira change history: progress against time, stalled work, scope growth, blockers, reopened work and slipped dates. Each warning shows its points and the issues that triggered it.
-- **Image** (580 × 330): `docs/assets/listing/highlight-2.png`
-- **Alt text:** Goal detail showing warning signals (slipped dates, scope growth, blockers), each with its points and linked Jira issue keys.
+- **Image** (1840 × 900, min 920 × 450): `docs/assets/listing/highlight-2.png`
+- **Image caption** (max 220): Each warning signal shows its points and the Jira issues that triggered it, here slipped dates, scope growth and blockers
 
 ### Highlight 3
 - **Title** (max 50): Know how early the work warned you
 - **Summary** (max 220): The early-warning replay rebuilds the evidence day by day and shows how many days the work said At risk or Off track before a status update admitted it.
-- **Image** (580 × 330): `docs/assets/listing/highlight-3.png`
-- **Alt text:** Early-warning replay chart: the claim stays On track while the evidence turns At risk, then Off track, six days earlier.
+- **Image** (1840 × 900, min 920 × 450): `docs/assets/listing/highlight-3.png`
+- **Image caption** (max 220): Early-warning replay: the claim stayed On track while the Jira evidence turned At risk on 3 Dec, then Off track. The status has trailed the work for 6 days
 
 ## 3. Screenshots (1840 × 900, each with a caption)
 
