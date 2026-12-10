@@ -178,7 +178,7 @@ The app chains these hops (user → goals → updates, and work item → goals) 
 
 Submitted for listing on the Atlassian Marketplace as a free Forge app, "Watermelon: Goal Status Audit" (version 2.5.0, submitted 9 Dec 2026).
 
-**TODO:** Marketplace review ticket link (or the public listing link once approved)
+Marketplace review ticket: ECOHELP-195357, http://go.atlassian.com/marketplace-support/ECOHELP-195357
 
 ---
 
