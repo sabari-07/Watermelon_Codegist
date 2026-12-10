@@ -87,7 +87,7 @@ export default function EarlyWarningReplay({ goalAri }: { goalAri: string }) {
               <span style={{ minWidth: 96, color: t.textSubtlest, fontSize: 12 }}>{fmt(p.date)}</span>
               <Subtle>Claimed</Subtle><StatusLozenge status={p.claimedState!} />
               <Subtle>Evidence that day</Subtle><StatusLozenge status={p.evidenceState} />
-              {gap > 0 && <span style={{ color: t.danger.text, fontWeight: 600, fontSize: 12 }}>Contradicted when posted</span>}
+              {gap > 0 && <span style={{ color: t.danger.text, fontWeight: 600, fontSize: 12 }}>Claim ahead of the work by end of day</span>}
             </div>
           );
         })}
