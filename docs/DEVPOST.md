@@ -14,7 +14,7 @@ Atlassian Goals tell you what people say. Watermelon checks each goal update aga
 
 ## Video (YouTube, public, under 5 minutes)
 
-**TODO:** YouTube link
+https://youtu.be/_IcA8HHXob8
 
 ## Built with
 

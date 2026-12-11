@@ -9,6 +9,7 @@
 | Marketplace listing submitted (version 2.5.0, build 2005000, pending approval) | https://marketplace.atlassian.com/manage/apps/783965566/versions | 9 Dec 2026 |
 | **Marketplace review ticket link** (bonus requirement) | ECOHELP-195357: http://go.atlassian.com/marketplace-support/ECOHELP-195357 | 9 Dec 2026 |
 | Partner Verification ticket | | |
+| Demo video (YouTube, public) | https://youtu.be/_IcA8HHXob8 | 10 Dec 2026 |
 | Devpost submission | | |
 
 App ID: `ari:cloud:ecosystem::app/4eb777e7-9239-406c-9d24-be4689245300`
